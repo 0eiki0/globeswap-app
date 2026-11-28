@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -28,12 +29,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import tech.eiki.globeswap.R
 import tech.eiki.globeswap.data.PhotoInfo
 import tech.eiki.globeswap.data.ServiceLocator
+import tech.eiki.globeswap.data.WaitingPhotos
 import tech.eiki.globeswap.ui.camera.PhotoCapture
 
 @Composable
 fun SwapScreen(onMatched: (String) -> Unit, vm: SwapViewModel = viewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
     val theme by ServiceLocator.updates.theme.collectAsStateWithLifecycle()
+    val waiting by vm.waiting.collectAsStateWithLifecycle()
 
     LaunchedEffect(state) {
         val matched = state as? SwapUiState.Matched ?: return@LaunchedEffect
@@ -41,7 +44,7 @@ fun SwapScreen(onMatched: (String) -> Unit, vm: SwapViewModel = viewModel()) {
         onMatched(matched.conversationId)
     }
 
-    SwapContent(state, theme, vm::swap, vm::cancelWaiting, vm::takeAnother, vm::reset)
+    SwapContent(state, theme, vm::swap, vm::cancelWaiting, vm::takeAnother, vm::reset, waiting, vm::takeBackAllWaiting)
 }
 
 @Composable
@@ -52,20 +55,33 @@ internal fun SwapContent(
     onTakeBack: () -> Unit,
     onTakeAnother: () -> Unit,
     onReset: () -> Unit,
+    waiting: WaitingPhotos? = null,
+    onTakeBackAll: () -> Unit = {},
 ) {
+    val full = waiting?.full == true
     when (val s = state) {
-        SwapUiState.Capturing -> PhotoCapture(
-            confirmLabel = stringResource(R.string.swap_confirm),
-            onConfirm = onSwap,
-            hint = stringResource(R.string.swap_hint),
-            theme = theme,
-        )
+        // Warteschlange voll: gar nicht erst fotografieren lassen, sondern sagen, woran es liegt.
+        SwapUiState.Capturing -> if (full) {
+            StatusPanel(
+                title = stringResource(R.string.swap_limit_title),
+                text = pluralStringResource(R.plurals.swap_limit_text, waiting!!.max, waiting.max),
+                primary = stringResource(R.string.take_back_waiting) to onTakeBackAll,
+            )
+        } else {
+            PhotoCapture(
+                confirmLabel = stringResource(R.string.swap_confirm),
+                onConfirm = onSwap,
+                hint = stringResource(R.string.swap_hint),
+                theme = theme,
+            )
+        }
         SwapUiState.Sending -> StatusPanel(title = stringResource(R.string.swap_sending), loading = true)
         is SwapUiState.Waiting -> StatusPanel(
             title = stringResource(R.string.swap_waiting),
-            text = stringResource(R.string.swap_waiting_text) + "\n\n" + stringResource(R.string.swap_waiting_more),
+            text = stringResource(R.string.swap_waiting_text) + "\n\n" +
+                if (full) pluralStringResource(R.plurals.swap_limit_text, waiting!!.max, waiting.max) else stringResource(R.string.swap_waiting_more),
             loading = true,
-            primary = stringResource(R.string.take_another) to onTakeAnother,
+            primary = if (full) null else stringResource(R.string.take_another) to onTakeAnother,
             secondary = stringResource(R.string.take_back) to onTakeBack,
         )
         is SwapUiState.Failed -> StatusPanel(

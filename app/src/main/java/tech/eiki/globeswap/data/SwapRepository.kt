@@ -49,6 +49,20 @@ class SwapRepository(private val api: ApiClient) {
         }
     }
 
+    suspend fun waitingPhotos(): WaitingPhotos = api.call("GET", "/api/swap", WaitingPhotos.serializer())
+
+    /**
+     * Die eigenen wartenden Fotos, neu geladen nach einem Tausch und regelmäßig (abgelaufene Fotos fallen heraus).
+     * Kennt der Server die Abfrage nicht (ältere Version) oder ist er nicht erreichbar, kommt nichts – die App
+     * lässt dann fotografieren, und der Server sagt notfalls beim Senden Bescheid.
+     */
+    fun observeWaiting(): Flow<WaitingPhotos> =
+        refreshes(60_000) { it.type == "hello" || it.type == "matched" }.transform {
+            runCatching { waitingPhotos() }
+                .onSuccess { emit(it) }
+                .onFailure { Log.w(TAG, "Wartende Fotos nicht geladen", it) }
+        }
+
     /** Liefert die Unterhaltungs-ID, sobald jemand das wartende Foto getauscht hat. */
     fun observeMatch(photoId: String): Flow<String?> =
         refreshes(10_000) { it.type == "hello" || (it.type == "matched" && it.photoId == photoId) }
@@ -69,6 +83,8 @@ class SwapRepository(private val api: ApiClient) {
         true
     } catch (e: ApiException) {
         false
+    } finally {
+        localChanges.tryEmit(Unit)
     }
 
     // ------------------------------------------------------- Unterhaltungen

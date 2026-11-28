@@ -6,14 +6,17 @@ import androidx.lifecycle.viewModelScope
 import tech.eiki.globeswap.data.PhotoInfo
 import tech.eiki.globeswap.data.ServiceLocator
 import tech.eiki.globeswap.data.SwapResult
+import tech.eiki.globeswap.data.WaitingPhotos
 import tech.eiki.globeswap.data.userMessage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 sealed interface SwapUiState {
@@ -29,6 +32,10 @@ class SwapViewModel : ViewModel() {
     private val _state = MutableStateFlow<SwapUiState>(SwapUiState.Capturing)
     val state: StateFlow<SwapUiState> = _state.asStateFlow()
     private var waitJob: Job? = null
+
+    /** Eigene wartende Fotos; sind es so viele wie erlaubt, zeigt die App statt der Kamera einen Hinweis. */
+    val waiting: StateFlow<WaitingPhotos?> = repo.observeWaiting()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun swap(jpeg: ByteArray, info: PhotoInfo = PhotoInfo()) {
         _state.value = SwapUiState.Sending
@@ -81,6 +88,12 @@ class SwapViewModel : ViewModel() {
         if (_state.value !is SwapUiState.Waiting) return
         waitJob?.cancel()
         _state.value = SwapUiState.Capturing
+    }
+
+    /** Alle eigenen wartenden Fotos zurückziehen, damit wieder Platz für neue ist. */
+    fun takeBackAllWaiting() {
+        val ids = waiting.value?.waiting.orEmpty()
+        viewModelScope.launch { ids.forEach { runCatching { repo.cancelWaiting(it) } } }
     }
 
     fun reset() {

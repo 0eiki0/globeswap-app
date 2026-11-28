@@ -217,6 +217,8 @@
     <string name="swap_waiting_text">Teraz nikt inny nie robi zdjęcia. Gdy tylko ktoś gdzieś na świecie je zrobi, wymienicie się. Możesz zamknąć aplikację – wymiana pojawi się w Czatach.</string>
     <string name="take_back">Wycofaj</string>
     <string name="take_another">Zrób kolejne zdjęcie</string>
+    <string name="take_back_waiting">Wycofaj czekające zdjęcia</string>
+    <string name="swap_limit_title">Osiągnięto limit</string>
     <string name="swap_waiting_more">Możesz już zrobić następne zdjęcie – to zostaje w kolejce.</string>
     <string name="swap_failed">To nie zadziałało</string>
     <string name="new_photo">Nowe zdjęcie</string>
@@ -369,4 +371,10 @@
     <string name="cat_photos">Zdjęcia</string>
     <string name="cat_progress">Odblokowano %1$d z %2$d</string>
     <string name="err_rejected_content">Tego zdjęcia nie można wysłać, ponieważ wydaje się łamać nasze zasady (bez nagości i treści seksualnych).</string>
+    <plurals name="swap_limit_text" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Masz już %1$d zdjęcie czekające na wymianę – to maksimum. Gdy tylko zostanie wymienione, możesz zrobić nowe.</item>
+        <item quantity="few">Masz już %1$d zdjęcia czekające na wymianę – to maksimum. Gdy tylko jedno zostanie wymienione, możesz zrobić nowe.</item>
+        <item quantity="many">Masz już %1$d zdjęć czekających na wymianę – to maksimum. Gdy tylko jedno zostanie wymienione, możesz zrobić nowe.</item>
+        <item quantity="other">Masz już %1$d zdjęcia czekającego na wymianę – to maksimum. Gdy tylko jedno zostanie wymienione, możesz zrobić nowe.</item>
+    </plurals>
 </resources>

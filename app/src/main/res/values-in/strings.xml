@@ -217,6 +217,8 @@
     <string name="swap_waiting_text">Saat ini tidak ada orang lain yang sedang mengambil foto. Begitu ada seseorang di suatu tempat di dunia yang mengambil foto, kalian bertukar. Kamu boleh menutup aplikasi – hasil swap akan muncul di Chat.</string>
     <string name="take_back">Tarik kembali</string>
     <string name="take_another">Ambil foto lain</string>
+    <string name="take_back_waiting">Tarik kembali foto yang menunggu</string>
+    <string name="swap_limit_title">Batas tercapai</string>
     <string name="swap_waiting_more">Kamu sudah bisa mengambil foto berikutnya – foto ini tetap dalam antrean.</string>
     <string name="swap_failed">Itu tidak berhasil</string>
     <string name="new_photo">Foto baru</string>
@@ -357,4 +359,7 @@
     <string name="cat_photos">Foto</string>
     <string name="cat_progress">%1$d dari %2$d terbuka</string>
     <string name="err_rejected_content">Foto ini tidak bisa dikirim karena tampaknya melanggar aturan kami (tanpa ketelanjangan atau konten seksual).</string>
+    <plurals name="swap_limit_text">
+        <item quantity="other">Kamu sudah punya %1$d foto yang menunggu ditukar – itu batas maksimal. Begitu salah satunya ditukar, kamu bisa mengambil foto baru.</item>
+    </plurals>
 </resources>

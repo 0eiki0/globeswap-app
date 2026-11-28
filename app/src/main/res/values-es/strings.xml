@@ -217,6 +217,8 @@
     <string name="swap_waiting_text">Ahora mismo nadie más está tomando una foto. En cuanto alguien en algún lugar del mundo tome una, se hará el intercambio. Puedes cerrar la app: el intercambio aparecerá en Chats.</string>
     <string name="take_back">Retirar</string>
     <string name="take_another">Tomar otra foto</string>
+    <string name="take_back_waiting">Retirar fotos en espera</string>
+    <string name="swap_limit_title">Máximo alcanzado</string>
     <string name="swap_waiting_more">Ya puedes tomar tu siguiente foto; esta sigue en la cola.</string>
     <string name="swap_failed">Eso no ha funcionado</string>
     <string name="new_photo">Nueva foto</string>
@@ -365,4 +367,9 @@
     <string name="cat_photos">Fotos</string>
     <string name="cat_progress">%1$d de %2$d desbloqueados</string>
     <string name="err_rejected_content">Esta foto no se puede enviar porque parece incumplir nuestras reglas (nada de desnudos ni contenido sexual).</string>
+    <plurals name="swap_limit_text">
+        <item quantity="one">Ya tienes %1$d foto esperando un intercambio: es el máximo. En cuanto se intercambie, podrás hacer una nueva.</item>
+        <item quantity="many">Ya tienes %1$d fotos esperando un intercambio: es el máximo. En cuanto se intercambie una, podrás hacer una nueva.</item>
+        <item quantity="other">Ya tienes %1$d fotos esperando un intercambio: es el máximo. En cuanto se intercambie una, podrás hacer una nueva.</item>
+    </plurals>
 </resources>

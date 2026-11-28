@@ -217,6 +217,8 @@
     <string name="swap_waiting_text">Şu anda başka kimse fotoğraf çekmiyor. Dünyanın bir yerinde biri çeker çekmez takas edersiniz. Uygulamayı kapatabilirsin – takas Sohbetler\'de görünecek.</string>
     <string name="take_back">Geri çek</string>
     <string name="take_another">Başka bir fotoğraf çek</string>
+    <string name="take_back_waiting">Bekleyen fotoğrafları geri al</string>
+    <string name="swap_limit_title">Sınıra ulaşıldı</string>
     <string name="swap_waiting_more">Bir sonraki fotoğrafını şimdiden çekebilirsin – bu fotoğraf sırada kalır.</string>
     <string name="swap_failed">Bu işe yaramadı</string>
     <string name="new_photo">Yeni fotoğraf</string>
@@ -361,4 +363,8 @@
     <string name="cat_photos">Fotoğraflar</string>
     <string name="cat_progress">%1$d / %2$d açıldı</string>
     <string name="err_rejected_content">Bu fotoğraf kurallarımızı ihlal ediyor gibi göründüğü için gönderilemiyor (çıplaklık veya cinsel içerik yok).</string>
+    <plurals name="swap_limit_text">
+        <item quantity="one">Takas bekleyen %1$d fotoğrafın var – bu en fazla sayı. Takas edilir edilmez yeni bir fotoğraf çekebilirsin.</item>
+        <item quantity="other">Takas bekleyen %1$d fotoğrafın var – bu en fazla sayı. Biri takas edilir edilmez yeni bir fotoğraf çekebilirsin.</item>
+    </plurals>
 </resources>

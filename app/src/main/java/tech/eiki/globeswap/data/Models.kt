@@ -105,6 +105,13 @@ sealed interface SwapResult {
     data class Waiting(val photoId: String) : SwapResult
 }
 
+/** Eigene Fotos, die gerade auf einen Tausch warten (älteste zuerst), und wie viele höchstens warten dürfen. */
+@Serializable
+data class WaitingPhotos(val waiting: List<String> = emptyList(), val max: Int = 0) {
+    /** Kein weiteres Foto passt in die Warteschlange (max 0 = der Server nennt keine Grenze). */
+    val full: Boolean get() = max > 0 && waiting.size >= max
+}
+
 @Serializable
 internal data class SwapResponse(val status: String, val photoId: String, val conversationId: String? = null)
 
