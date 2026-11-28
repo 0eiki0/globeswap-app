@@ -5,6 +5,8 @@
 # Format: "## Version (JJJJ-MM-TT)", darunter Punkte mit "- ". Zeilen mit "#" am Anfang sind Kommentare.
 
 ## Next
+
+## 4.0.3 (2026-11-28)
 - If the maximum number of your photos is already waiting for a swap, the app now tells you before you take a new one
 
 ## 4.0.2 (2026-11-28)
