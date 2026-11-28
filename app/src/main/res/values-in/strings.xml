@@ -74,6 +74,8 @@
     <string name="reason_spam">Spam / iklan</string>
     <string name="reason_other">Hal lain</string>
     <string name="could_not_send">Tidak dapat mengirim</string>
+    <string name="reply_sending">Mengirim…</string>
+    <string name="reply_not_sent">Tidak terkirim</string>
     <string name="could_not_report">Tidak dapat melaporkan</string>
     <string name="report_sent">Terima kasih! Laporanmu sudah terkirim.</string>
     <string name="could_not_block">Tidak dapat memblokir</string>

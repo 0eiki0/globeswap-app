@@ -74,6 +74,8 @@
     <string name="reason_spam">Spam / reklama</string>
     <string name="reason_other">Coś innego</string>
     <string name="could_not_send">Nie udało się wysłać</string>
+    <string name="reply_sending">Wysyłanie…</string>
+    <string name="reply_not_sent">Nie wysłano</string>
     <string name="could_not_report">Nie udało się zgłosić</string>
     <string name="report_sent">Dzięki! Zgłoszenie zostało wysłane.</string>
     <string name="could_not_block">Nie udało się zablokować</string>

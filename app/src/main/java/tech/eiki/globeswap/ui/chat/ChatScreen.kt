@@ -1,8 +1,10 @@
 package tech.eiki.globeswap.ui.chat
 
+import android.graphics.BitmapFactory
 import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DoNotDisturbOn
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.HideImage
 import androidx.compose.material.icons.filled.MoreVert
@@ -60,8 +63,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -78,6 +83,7 @@ import coil.compose.AsyncImage
 import tech.eiki.globeswap.R
 import tech.eiki.globeswap.data.Countries
 import tech.eiki.globeswap.data.Message
+import tech.eiki.globeswap.data.ReplyOutbox
 import tech.eiki.globeswap.data.ReportReason
 import tech.eiki.globeswap.data.displayName
 import tech.eiki.globeswap.ui.StrangerId
@@ -92,7 +98,7 @@ fun ChatScreen(onBack: () -> Unit, vm: ChatViewModel = viewModel()) {
     val conversation = loaded?.detail?.conversation
     val messages = loaded?.detail?.messages.orEmpty()
     val maxPhotos = loaded?.detail?.maxPhotos ?: 0
-    val sending by vm.sending.collectAsStateWithLifecycle()
+    val pending by vm.pending.collectAsStateWithLifecycle()
 
     var replying by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
@@ -114,6 +120,8 @@ fun ChatScreen(onBack: () -> Unit, vm: ChatViewModel = viewModel()) {
             vm.markSeen()
         }
     }
+    // Eine eben verschickte Antwort steht ganz unten.
+    LaunchedEffect(pending != null) { if (pending != null) listState.animateScrollToItem(0) }
 
     if (replying) {
         PhotoCapture(
@@ -178,11 +186,12 @@ fun ChatScreen(onBack: () -> Unit, vm: ChatViewModel = viewModel()) {
                     state == ChatViewModel.DetailState.Missing ->
                         Text(stringResource(R.string.chat_gone), color = MaterialTheme.colorScheme.error)
                     state == ChatViewModel.DetailState.Loading -> CircularProgressIndicator()
+                    pending?.state == ReplyOutbox.State.FAILED ->
+                        FailedReply(pending?.error.orEmpty(), onRetry = vm::retryReply, onDiscard = vm::discardReply)
                     blocked -> Text(stringResource(R.string.err_blocked), color = MaterialTheme.colorScheme.error)
                     conversation?.ended == true -> ChatEnded(byMe = conversation.endedByMe, otherName = conversation.name)
-                    sending -> CircularProgressIndicator()
                     // Immer im Wechsel: erst wieder antworten, wenn das Gegenüber ein Foto geschickt hat.
-                    conversation?.lastFromMe == true -> WaitingForReply()
+                    pending != null || conversation?.lastFromMe == true -> WaitingForReply()
                     else -> Button(onClick = { replying = true }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Default.CameraAlt, contentDescription = null)
                         Spacer(Modifier.size(8.dp))
@@ -194,6 +203,7 @@ fun ChatScreen(onBack: () -> Unit, vm: ChatViewModel = viewModel()) {
     ) { padding ->
         MessageList(
             messages = messages,
+            pending = pending,
             maxPhotos = maxPhotos,
             otherName = conversation?.name.orEmpty(),
             photoUrl = vm::photoUrl,
@@ -291,6 +301,7 @@ internal fun MessageList(
     photoUrl: (String) -> String,
     listState: LazyListState,
     otherName: String = "",
+    pending: ReplyOutbox.Pending? = null,
     modifier: Modifier = Modifier,
     onOpen: (Message) -> Unit = {},
     onLongPress: (Message) -> Unit = {},
@@ -303,6 +314,10 @@ internal fun MessageList(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         reverseLayout = true,
     ) {
+        // Ganz unten (wegen reverseLayout zuerst): die eigene Antwort, die noch hochgeladen wird.
+        if (pending != null) {
+            item(key = "pending") { PendingBubble(pending) }
+        }
         items(messages.asReversed(), key = { it.id }) { message ->
             if (message.deleted) {
                 DeletedPhoto(message)
@@ -423,6 +438,67 @@ internal fun PhotoLimitHint(maxPhotos: Int) {
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
     )
+}
+
+/** Die eigene Antwort aus dem Gerät, bevor der Server sie zeigt: „Wird gesendet …“ oder „Nicht gesendet“. */
+@Composable
+internal fun PendingBubble(pending: ReplyOutbox.Pending) {
+    val bitmap = remember(pending.jpeg) { BitmapFactory.decodeByteArray(pending.jpeg, 0, pending.jpeg.size)?.asImageBitmap() }
+    val failed = pending.state == ReplyOutbox.State.FAILED
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+        Box(
+            Modifier
+                .fillMaxWidth(0.8f)
+                .aspectRatio(3f / 4f)
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        ) {
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = stringResource(R.string.your_photo),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().alpha(if (pending.state == ReplyOutbox.State.SENT) 1f else 0.6f),
+                )
+            }
+            if (pending.state == ReplyOutbox.State.SENDING) {
+                CircularProgressIndicator(Modifier.align(Alignment.Center))
+            }
+        }
+        Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (failed) {
+                Icon(
+                    Icons.Default.ErrorOutline,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(14.dp).padding(end = 2.dp),
+                )
+            }
+            Text(
+                stringResource(R.string.you) + " · " +
+                    stringResource(if (failed) R.string.reply_not_sent else R.string.reply_sending),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (failed) MaterialTheme.colorScheme.error else Color.Unspecified,
+            )
+        }
+    }
+}
+
+/** Die Antwort konnte nicht gesendet werden: Grund, nochmal versuchen oder verwerfen. */
+@Composable
+internal fun FailedReply(error: String, onRetry: () -> Unit, onDiscard: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            listOf(stringResource(R.string.could_not_send), error).filter { it.isNotBlank() }.joinToString(": "),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+            textAlign = TextAlign.Center,
+        )
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = onDiscard) { Text(stringResource(R.string.discard_photo)) }
+            Button(onClick = onRetry) { Text(stringResource(R.string.try_again)) }
+        }
+    }
 }
 
 @Composable

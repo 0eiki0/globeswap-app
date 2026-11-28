@@ -17,6 +17,8 @@ object ServiceLocator {
         private set
     lateinit var updates: AppUpdates
         private set
+    lateinit var outbox: ReplyOutbox
+        private set
     lateinit var appContext: Context
         private set
 
@@ -33,6 +35,7 @@ object ServiceLocator {
         val channel = InstallChannel.detect(app)
         api = ApiClient(app, serverUrl, BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME, channel.header)
         repository = SwapRepository(api)
+        outbox = ReplyOutbox(app, repository, appScope)
         updates = AppUpdates(app, api, BuildConfig.VERSION_CODE, channel)
         api.onUpdateRequired = updates::onUpdateRequired
     }

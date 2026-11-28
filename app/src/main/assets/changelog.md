@@ -5,6 +5,8 @@
 # Format: "## Version (JJJJ-MM-TT)", darunter Punkte mit "- ". Zeilen mit "#" am Anfang sind Kommentare.
 
 ## Next
+- Photos are smaller and upload faster, with no visible loss in quality
+- Chat replies appear right away and are sent in the background – even if you leave the chat or lose connection for a moment
 
 ## 4.0.1 (2026-11-15)
 - Times in the chat list ("5 minutes ago") now update by themselves

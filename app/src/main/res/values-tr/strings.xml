@@ -74,6 +74,8 @@
     <string name="reason_spam">Spam / reklam</string>
     <string name="reason_other">Başka bir şey</string>
     <string name="could_not_send">Gönderilemedi</string>
+    <string name="reply_sending">Gönderiliyor…</string>
+    <string name="reply_not_sent">Gönderilmedi</string>
     <string name="could_not_report">Şikâyet edilemedi</string>
     <string name="report_sent">Teşekkürler! Şikâyetin gönderildi.</string>
     <string name="could_not_block">Engellenemedi</string>

@@ -83,12 +83,15 @@ class SwapRepository(private val api: ApiClient) {
                 .onFailure { Log.w(TAG, "Unterhaltungen nicht geladen", it) }
         }
 
+    suspend fun fetchConversation(conversationId: String): ConversationDetail =
+        api.call("GET", "/api/conversations/$conversationId", ConversationDetail.serializer())
+
     /** Emittiert null, wenn die Unterhaltung nicht (mehr) existiert. */
     fun observeConversation(conversationId: String): Flow<ConversationDetail?> =
         refreshes(30_000) { it.type == "hello" || it.type == "update" || it.conversationId == conversationId }
             .transform {
                 try {
-                    emit(api.call("GET", "/api/conversations/$conversationId", ConversationDetail.serializer()))
+                    emit(fetchConversation(conversationId))
                 } catch (e: ApiException) {
                     if (e.status == 404) emit(null) else Log.w(TAG, "Unterhaltung nicht geladen", e)
                 } catch (e: Exception) {

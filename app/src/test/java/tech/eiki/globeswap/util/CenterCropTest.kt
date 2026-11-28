@@ -35,4 +35,24 @@ class CenterCropTest {
         assertEquals(1600, out.height)
         assertEquals(900, out.width)
     }
+
+    @Test
+    fun jpegIsShrunkAfterCrop() {
+        // Kamerabild in der neuen Aufnahmegröße (etwa 3 MP, quer)
+        val sensor = Bitmap.createBitmap(2048, 1536, Bitmap.Config.ARGB_8888)
+        val normal = ImageUtils.toJpeg(sensor, 90, mirror = false, aspect = 3f / 4f).let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+        assertEquals(1080, normal.width)
+        assertEquals(1440, normal.height)
+        // Schmalster Sucher (9:20): lange Seite höchstens 1600
+        val tall = ImageUtils.toJpeg(sensor, 90, mirror = false, aspect = 9f / 20f).let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+        assertEquals(1600, tall.height)
+        assertEquals(720, tall.width)
+    }
+
+    @Test
+    fun jpegHasNoExif() {
+        val jpeg = ImageUtils.toJpeg(Bitmap.createBitmap(800, 600, Bitmap.Config.ARGB_8888), 0, mirror = false)
+        // EXIF (Standort, Gerät, Zeit) stünde in einem APP1-Block mit der Kennung "Exif"
+        assertEquals(false, String(jpeg, Charsets.ISO_8859_1).contains("Exif"))
+    }
 }

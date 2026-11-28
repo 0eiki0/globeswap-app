@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.util.Log
+import android.util.Size
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,6 +17,7 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
 import androidx.camera.view.PreviewView
@@ -199,7 +201,7 @@ private fun CameraView(
     val imageCapture = remember {
         ImageCapture.Builder()
             .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-            .setResolutionSelector(FOUR_THREE)
+            .setResolutionSelector(PHOTO_SIZE)
             .build()
     }
 
@@ -401,6 +403,16 @@ private fun CameraButton(icon: ImageVector, description: String, highlighted: Bo
 /** Vorschau und Foto im Format 4:3 (hochkant 3:4), notfalls das nächstbeste Format der Kamera. */
 private val FOUR_THREE = ResolutionSelector.Builder()
     .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+    .build()
+
+/**
+ * Das Foto selbst in etwa 3 Megapixeln statt in voller Sensorgröße (oft 12–50 MP): Gesendet werden ohnehin
+ * höchstens 1080 × 1600 Pixel (siehe [ImageUtils]), so geht Aufnahme und Verkleinern schneller und braucht
+ * weniger Speicher. Auch der schmalste Zuschnitt (9:20) bleibt damit über der gesendeten Größe.
+ */
+private val PHOTO_SIZE = ResolutionSelector.Builder()
+    .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+    .setResolutionStrategy(ResolutionStrategy(Size(2048, 1536), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER))
     .build()
 
 @Composable

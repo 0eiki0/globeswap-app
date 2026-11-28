@@ -1,6 +1,9 @@
 package tech.eiki.globeswap.data
 
+import kotlinx.serialization.Serializable
+
 /** Merkmale eines gesendeten Fotos für die Erfolge; gehen als Header an den Server. */
+@Serializable
 data class PhotoInfo(
     /** Beim Tagesthema mitgemacht. */
     val theme: Boolean = false,

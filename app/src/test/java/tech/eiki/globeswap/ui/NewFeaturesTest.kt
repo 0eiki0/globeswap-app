@@ -29,6 +29,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -43,7 +46,9 @@ import tech.eiki.globeswap.data.WorldCountry
 import tech.eiki.globeswap.data.displayName
 import tech.eiki.globeswap.ui.camera.DailyTheme
 import tech.eiki.globeswap.ui.chat.ChatEnded
+import tech.eiki.globeswap.ui.chat.FailedReply
 import tech.eiki.globeswap.ui.chat.MessageList
+import tech.eiki.globeswap.data.ReplyOutbox
 import tech.eiki.globeswap.ui.chat.ReactionPicker
 import tech.eiki.globeswap.ui.onboarding.AgeGateScreen
 import tech.eiki.globeswap.ui.settings.SettingsContent
@@ -83,6 +88,40 @@ class NewFeaturesTest {
         assertTrue("nicht weiter nach unten scrollbar", !state.canScrollBackward)
         compose.onNodeWithText("You", substring = true).assertIsDisplayed()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/chat-bottom.png")
+    }
+
+    /** Eine eben verschickte Antwort steht sofort ganz unten; schlägt sie fehl, kann man es nochmal versuchen. */
+    @Test
+    fun pendingReplyAppearsAtOnce() {
+        // Gezeichnetes Beispiel statt eines echten Fotos
+        val drawn = android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888).apply {
+            android.graphics.Canvas(this).apply {
+                drawColor(0xFF4A90D9.toInt())
+                drawCircle(150f, 160f, 70f, android.graphics.Paint().apply { color = 0xFFFFD54F.toInt() })
+            }
+        }
+        val jpeg = tech.eiki.globeswap.util.ImageUtils.encodeJpeg(drawn)
+        var pending by mutableStateOf(ReplyOutbox.Pending("c1", jpeg, ReplyOutbox.State.SENDING))
+        var retried = false
+        compose.setContent {
+            GlobeSwapTheme {
+                Surface {
+                    Column {
+                        MessageList(messages(3), maxPhotos = 0, photoUrl = { "" }, listState = rememberLazyListState(), pending = pending, modifier = Modifier.height(760.dp))
+                        if (pending.state == ReplyOutbox.State.FAILED) FailedReply(pending.error, onRetry = { retried = true }, onDiscard = {})
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("You · Sending…").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/chat-reply-sending.png")
+
+        pending = ReplyOutbox.Pending("c1", jpeg, ReplyOutbox.State.FAILED, "No connection to the server.")
+        compose.onNodeWithText("You · Not sent").assertIsDisplayed()
+        compose.onNodeWithText("Could not send: No connection to the server.").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/chat-reply-failed.png")
+        compose.onNodeWithText("Try again").performClick()
+        assertTrue(retried)
     }
 
     @Test

@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import tech.eiki.globeswap.R
 import tech.eiki.globeswap.data.ConversationDetail
 import tech.eiki.globeswap.data.PhotoInfo
+import tech.eiki.globeswap.data.ReplyOutbox
 import tech.eiki.globeswap.data.ReportReason
 import tech.eiki.globeswap.data.ServiceLocator
 import tech.eiki.globeswap.data.userMessage
@@ -15,13 +16,12 @@ import tech.eiki.globeswap.notifications.NewPhotoNotifier
 import tech.eiki.globeswap.util.appString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -44,20 +44,34 @@ class ChatViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
     fun photoUrl(photoId: String) = repo.photoUrl(photoId)
 
-    private val _sending = MutableStateFlow(false)
-    val sending: StateFlow<Boolean> = _sending.asStateFlow()
+    private val outbox = ServiceLocator.outbox
+
+    /**
+     * Die eigene Antwort, solange sie noch hochgeladen wird oder fehlgeschlagen ist. Ist sie angekommen,
+     * bleibt sie stehen, bis der Chat vom Server sie zeigt (dann ist der Zug beim Gegenüber).
+     */
+    val pending: StateFlow<ReplyOutbox.Pending?> = combine(outbox.pending, detail) { all, detail ->
+        val entry = all[conversationId]
+        when {
+            entry == null -> null
+            detail == DetailState.Missing -> { outbox.discard(conversationId); null }
+            entry.state == ReplyOutbox.State.SENT && (detail as? DetailState.Loaded)?.detail?.conversation?.lastFromMe == true -> {
+                outbox.clearSent(conversationId)
+                null
+            }
+            else -> entry
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), outbox.pending.value[conversationId])
 
     private val _toasts = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val toasts: SharedFlow<String> = _toasts.asSharedFlow()
 
-    fun reply(jpeg: ByteArray, info: PhotoInfo = PhotoInfo()) = launchSafely(R.string.could_not_send) {
-        _sending.value = true
-        try {
-            repo.reply(conversationId, jpeg, info)
-        } finally {
-            _sending.value = false
-        }
-    }
+    /** Die Antwort steht sofort im Chat; hochgeladen wird im Hintergrund. */
+    fun reply(jpeg: ByteArray, info: PhotoInfo = PhotoInfo()) = outbox.send(conversationId, jpeg, info)
+
+    fun retryReply() = outbox.retry(conversationId)
+
+    fun discardReply() = outbox.discard(conversationId)
 
     fun markSeen() = launchSafely(null) {
         repo.markSeen(conversationId)
@@ -82,6 +96,7 @@ class ChatViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
     fun deleteChat(onDeleted: () -> Unit) = launchSafely(R.string.could_not_delete_chat) {
         repo.deleteConversation(conversationId)
+        outbox.discard(conversationId)
         _toasts.emit(appString(R.string.chat_deleted))
         onDeleted()
     }
