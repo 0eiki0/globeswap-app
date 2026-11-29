@@ -5,6 +5,8 @@
 # Format: "## Version (JJJJ-MM-TT)", darunter Punkte mit "- ". Zeilen mit "#" am Anfang sind Kommentare.
 
 ## Next
+
+## 4.0.4 (2026-11-29)
 - New in Settings: Feedback & report a problem – write to the GlobeSwap team without leaving the app
 - You can now report a photo or chat for child safety, and the child safety standards are linked under About
 
