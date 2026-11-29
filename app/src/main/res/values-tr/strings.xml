@@ -367,4 +367,22 @@
         <item quantity="one">Takas bekleyen %1$d fotoğrafın var – bu en fazla sayı. Takas edilir edilmez yeni bir fotoğraf çekebilirsin.</item>
         <item quantity="other">Takas bekleyen %1$d fotoğrafın var – bu en fazla sayı. Biri takas edilir edilmez yeni bir fotoğraf çekebilirsin.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Çocuk güvenliği (risk altındaki reşit olmayan)</string>
+    <string name="child_safety">Çocuk güvenliği</string>
+    <string name="child_safety_standards">Çocuk güvenliği standartları</string>
+    <string name="feedback">Geri bildirim ve sorun bildir</string>
+    <string name="feedback_entry_text">Sorunları, fikirleri veya güvenlik endişelerini bize anlat</string>
+    <string name="feedback_text">Uygulamadan çıkmadan GlobeSwap ekibine yaz. Tek bir fotoğrafı veya sohbeti şikâyet etmek için onu aç ve Şikâyet et\'e dokun.</string>
+    <string name="feedback_topic">Konu</string>
+    <string name="feedback_cat_problem">Sorun veya hata</string>
+    <string name="feedback_cat_idea">Fikir veya istek</string>
+    <string name="feedback_cat_other">Başka bir şey</string>
+    <string name="feedback_message">Mesajın</string>
+    <string name="feedback_child_safety_hint">Bir çocuk acil tehlikedeyse önce polisi ara. Çocuk güvenliği bildirimlerini öncelikli inceliyoruz.</string>
+    <string name="feedback_privacy">Mesajın, inceleyebilmemiz için anonim hesabınla gönderilir. Lütfen kişisel bilgi yazma.</string>
+    <string name="feedback_send">Gönder</string>
+    <string name="feedback_sent">Teşekkürler! Geri bildirimin gönderildi.</string>
+    <string name="could_not_send_feedback">Geri bildirim gönderilemedi</string>
+    <string name="err_invalid_message">Lütfen bir mesaj yaz.</string>
 </resources>

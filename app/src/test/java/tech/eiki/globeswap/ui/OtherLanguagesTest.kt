@@ -69,7 +69,14 @@ class OtherLanguagesTest {
                             SettingsContent(UserSettings(true, MatchPref.FAR, "JP", geoEnabled = true), {}, {}, {})
                         }
                     }
-                    else -> Surface { WorldContent(world, WorldShapes.load(context)) }
+                    2 -> Surface { WorldContent(world, WorldShapes.load(context)) }
+                    else -> Surface {
+                        tech.eiki.globeswap.ui.feedback.FeedbackForm(
+                            sending = false,
+                            onSend = { _, _ -> },
+                            initialCategory = tech.eiki.globeswap.data.FeedbackCategory.CHILD_SAFETY,
+                        )
+                    }
                 }
             }
         }
@@ -83,6 +90,9 @@ class OtherLanguagesTest {
         screen = 2
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/$language-world.png")
+        screen = 3
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/$language-feedback.png")
     }
 
     @Test @Config(qualifiers = "+es")

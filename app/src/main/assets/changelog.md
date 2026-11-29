@@ -5,6 +5,8 @@
 # Format: "## Version (JJJJ-MM-TT)", darunter Punkte mit "- ". Zeilen mit "#" am Anfang sind Kommentare.
 
 ## Next
+- New in Settings: Feedback & report a problem – write to the GlobeSwap team without leaving the app
+- You can now report a photo or chat for child safety, and the child safety standards are linked under About
 
 ## 4.0.3 (2026-11-28)
 - If the maximum number of your photos is already waiting for a swap, the app now tells you before you take a new one

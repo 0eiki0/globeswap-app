@@ -30,7 +30,7 @@ import tech.eiki.globeswap.BuildConfig
 import tech.eiki.globeswap.R
 import tech.eiki.globeswap.ui.LegalLinks
 
-/** Version, eigene öffentliche UUID und Links zu Datenschutz, Nutzungsbedingungen, Impressum und Datenlöschung. */
+/** Version, eigene öffentliche UUID und Links zu Datenschutz, Nutzungsbedingungen, Impressum, Kinderschutz und Datenlöschung. */
 @Composable
 fun AboutDialog(publicId: String?, onDismiss: () -> Unit) {
     val uri = LocalUriHandler.current
@@ -67,6 +67,7 @@ fun AboutDialog(publicId: String?, onDismiss: () -> Unit) {
                     stringResource(R.string.privacy_policy) to LegalLinks.privacy,
                     stringResource(R.string.terms) to LegalLinks.terms,
                     stringResource(R.string.imprint) to LegalLinks.imprint,
+                    stringResource(R.string.child_safety) to LegalLinks.childSafety,
                     stringResource(R.string.deleting_data) to LegalLinks.deleteAccount,
                 ).forEach { (label, url) ->
                     TextButton(onClick = { uri.openUri(url) }, modifier = Modifier.fillMaxWidth()) {

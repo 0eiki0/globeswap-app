@@ -368,4 +368,22 @@
         <item quantity="one">You already have %1$d photo waiting for a swap – that\'s the maximum. As soon as it has been swapped, you can take a new one.</item>
         <item quantity="other">You already have %1$d photos waiting for a swap – that\'s the maximum. As soon as one has been swapped, you can take a new one.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Child safety (minor at risk)</string>
+    <string name="child_safety">Child safety</string>
+    <string name="child_safety_standards">Child safety standards</string>
+    <string name="feedback">Feedback &amp; report a problem</string>
+    <string name="feedback_entry_text">Tell us about problems, ideas or safety concerns</string>
+    <string name="feedback_text">Write to the GlobeSwap team without leaving the app. To report a single photo or chat, open it and tap Report.</string>
+    <string name="feedback_topic">Topic</string>
+    <string name="feedback_cat_problem">Problem or bug</string>
+    <string name="feedback_cat_idea">Idea or wish</string>
+    <string name="feedback_cat_other">Something else</string>
+    <string name="feedback_message">Your message</string>
+    <string name="feedback_child_safety_hint">If a child is in immediate danger, call the police first. We review child safety reports first.</string>
+    <string name="feedback_privacy">Your message is sent with your anonymous account so we can look into it. Please don\'t include personal information.</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_sent">Thanks! Your feedback has been sent.</string>
+    <string name="could_not_send_feedback">Could not send feedback</string>
+    <string name="err_invalid_message">Please write a message.</string>
 </resources>

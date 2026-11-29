@@ -51,6 +51,7 @@ import tech.eiki.globeswap.ui.onboarding.AgeGateScreen
 import tech.eiki.globeswap.ui.onboarding.OnboardingScreen
 import tech.eiki.globeswap.ui.onboarding.TooYoungScreen
 import tech.eiki.globeswap.ui.settings.SettingsScreen
+import tech.eiki.globeswap.ui.feedback.FeedbackScreen
 import tech.eiki.globeswap.ui.swap.SwapScreen
 import tech.eiki.globeswap.ui.world.WorldScreen
 
@@ -58,6 +59,7 @@ private const val ROUTE_SWAP = "swap"
 private const val ROUTE_CONVERSATIONS = "conversations"
 private const val ROUTE_CHAT = "chat/{conversationId}"
 private const val ROUTE_SETTINGS = "settings"
+private const val ROUTE_FEEDBACK = "feedback"
 private const val ROUTE_WORLD = "world"
 private const val ROUTE_CHANGELOG = "changelog"
 private const val KEY_WHATS_NEW = "whats_new_seen_code"
@@ -163,6 +165,7 @@ fun GlobeSwapApp() {
                     onOpen = { id -> nav.navigate("chat/$id") },
                     onOpenSettings = { nav.navigate(ROUTE_SETTINGS) },
                     onOpenChangelog = { nav.navigate(ROUTE_CHANGELOG) },
+                    onOpenFeedback = { nav.navigate(ROUTE_FEEDBACK) },
                     onDeleteAccount = {
                         conversationsVm.deleteAccount { error ->
                             if (error != null) {
@@ -183,7 +186,14 @@ fun GlobeSwapApp() {
                 ChatScreen(onBack = { nav.popBackStack() })
             }
             composable(ROUTE_SETTINGS) {
-                SettingsScreen(onBack = { nav.popBackStack() }, onOpenWorld = { nav.switchTab(ROUTE_WORLD) })
+                SettingsScreen(
+                    onBack = { nav.popBackStack() },
+                    onOpenWorld = { nav.switchTab(ROUTE_WORLD) },
+                    onOpenFeedback = { nav.navigate(ROUTE_FEEDBACK) },
+                )
+            }
+            composable(ROUTE_FEEDBACK) {
+                FeedbackScreen(onBack = { nav.popBackStack() })
             }
             composable(ROUTE_CHANGELOG) {
                 ChangelogScreen(onBack = { nav.popBackStack() })

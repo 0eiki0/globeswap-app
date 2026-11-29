@@ -372,4 +372,22 @@
         <item quantity="many">Tu as déjà %1$d photos en attente d\'échange – c\'est le maximum. Dès qu\'une aura été échangée, tu pourras en prendre une nouvelle.</item>
         <item quantity="other">Tu as déjà %1$d photos en attente d\'échange – c\'est le maximum. Dès qu\'une aura été échangée, tu pourras en prendre une nouvelle.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Protection de l\'enfance (mineur en danger)</string>
+    <string name="child_safety">Protection de l\'enfance</string>
+    <string name="child_safety_standards">Normes de protection de l\'enfance</string>
+    <string name="feedback">Avis et signaler un problème</string>
+    <string name="feedback_entry_text">Parle-nous de problèmes, d\'idées ou d\'inquiétudes de sécurité</string>
+    <string name="feedback_text">Écris à l\'équipe GlobeSwap sans quitter l\'appli. Pour signaler une photo ou un chat, ouvre-le et appuie sur Signaler.</string>
+    <string name="feedback_topic">Sujet</string>
+    <string name="feedback_cat_problem">Problème ou bug</string>
+    <string name="feedback_cat_idea">Idée ou souhait</string>
+    <string name="feedback_cat_other">Autre chose</string>
+    <string name="feedback_message">Ton message</string>
+    <string name="feedback_child_safety_hint">Si un enfant est en danger immédiat, appelle d\'abord la police. Nous traitons en priorité les signalements liés à la protection de l\'enfance.</string>
+    <string name="feedback_privacy">Ton message est envoyé avec ton compte anonyme pour que nous puissions l\'examiner. N\'indique pas de données personnelles.</string>
+    <string name="feedback_send">Envoyer</string>
+    <string name="feedback_sent">Merci ! Ton avis a été envoyé.</string>
+    <string name="could_not_send_feedback">Impossible d\'envoyer ton avis</string>
+    <string name="err_invalid_message">Écris un message.</string>
 </resources>

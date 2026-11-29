@@ -190,6 +190,15 @@ class SwapRepository(private val api: ApiClient) {
         api.callRaw("POST", "/api/conversations/$conversationId/report", body.toString().toRequestBody(ApiClient.JSON))
     }
 
+    /** Rückmeldung unabhängig von einer Unterhaltung (Einstellungen → Feedback). */
+    suspend fun sendFeedback(category: FeedbackCategory, message: String) {
+        val body = buildJsonObject {
+            put("category", category.name)
+            put("message", message)
+        }
+        api.callRaw("POST", "/api/feedback", body.toString().toRequestBody(ApiClient.JSON))
+    }
+
     /** Blockiert die andere Person: Unterhaltung wird ausgeblendet, beide werden nie wieder gematcht. */
     suspend fun block(conversationId: String) {
         api.callRaw("POST", "/api/conversations/$conversationId/block")

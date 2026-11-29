@@ -372,4 +372,22 @@
         <item quantity="many">Ya tienes %1$d fotos esperando un intercambio: es el máximo. En cuanto se intercambie una, podrás hacer una nueva.</item>
         <item quantity="other">Ya tienes %1$d fotos esperando un intercambio: es el máximo. En cuanto se intercambie una, podrás hacer una nueva.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Protección infantil (menor en peligro)</string>
+    <string name="child_safety">Protección infantil</string>
+    <string name="child_safety_standards">Normas de protección infantil</string>
+    <string name="feedback">Comentarios y reportar un problema</string>
+    <string name="feedback_entry_text">Cuéntanos problemas, ideas o dudas de seguridad</string>
+    <string name="feedback_text">Escribe al equipo de GlobeSwap sin salir de la app. Para denunciar una foto o un chat, ábrelo y toca Denunciar.</string>
+    <string name="feedback_topic">Tema</string>
+    <string name="feedback_cat_problem">Problema o error</string>
+    <string name="feedback_cat_idea">Idea o deseo</string>
+    <string name="feedback_cat_other">Otra cosa</string>
+    <string name="feedback_message">Tu mensaje</string>
+    <string name="feedback_child_safety_hint">Si un niño está en peligro inmediato, llama primero a la policía. Revisamos primero los avisos de protección infantil.</string>
+    <string name="feedback_privacy">Tu mensaje se envía con tu cuenta anónima para que podamos revisarlo. No incluyas datos personales.</string>
+    <string name="feedback_send">Enviar</string>
+    <string name="feedback_sent">¡Gracias! Tus comentarios se han enviado.</string>
+    <string name="could_not_send_feedback">No se pudieron enviar los comentarios</string>
+    <string name="err_invalid_message">Escribe un mensaje.</string>
 </resources>

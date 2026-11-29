@@ -367,4 +367,22 @@
         <item quantity="one">Du hast schon %1$d Foto, das auf einen Tausch wartet – mehr geht nicht. Sobald es getauscht wurde, kannst du ein neues machen.</item>
         <item quantity="other">Du hast schon %1$d Fotos, die auf einen Tausch warten – mehr geht nicht. Sobald eins getauscht wurde, kannst du ein neues machen.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Kinderschutz (Minderjährige in Gefahr)</string>
+    <string name="child_safety">Kinderschutz</string>
+    <string name="child_safety_standards">Standards zum Schutz von Kindern</string>
+    <string name="feedback">Feedback &amp; Problem melden</string>
+    <string name="feedback_entry_text">Erzähl uns von Problemen, Ideen oder Sicherheitsbedenken</string>
+    <string name="feedback_text">Schreib dem GlobeSwap-Team, ohne die App zu verlassen. Um ein einzelnes Foto oder einen Chat zu melden, öffne es und tippe auf Melden.</string>
+    <string name="feedback_topic">Thema</string>
+    <string name="feedback_cat_problem">Problem oder Fehler</string>
+    <string name="feedback_cat_idea">Idee oder Wunsch</string>
+    <string name="feedback_cat_other">Etwas anderes</string>
+    <string name="feedback_message">Deine Nachricht</string>
+    <string name="feedback_child_safety_hint">Ist ein Kind in akuter Gefahr, ruf zuerst die Polizei. Meldungen zum Kinderschutz prüfen wir zuerst.</string>
+    <string name="feedback_privacy">Deine Nachricht wird mit deinem anonymen Konto gesendet, damit wir uns darum kümmern können. Bitte gib keine persönlichen Daten an.</string>
+    <string name="feedback_send">Senden</string>
+    <string name="feedback_sent">Danke! Dein Feedback wurde gesendet.</string>
+    <string name="could_not_send_feedback">Feedback konnte nicht gesendet werden</string>
+    <string name="err_invalid_message">Bitte schreib eine Nachricht.</string>
 </resources>

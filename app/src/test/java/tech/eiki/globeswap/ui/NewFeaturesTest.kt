@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
@@ -207,6 +208,28 @@ class NewFeaturesTest {
         compose.waitForIdle()
         assertEquals("K7QM 2XPA 9RTD HV4E", restoredWith)
         assertEquals("NEW2-CODE-ABCD-EFGH", newCode)
+    }
+
+    @OptIn(ExperimentalRoborazziApi::class)
+    @Test
+    fun feedbackForm() {
+        var sent: Pair<tech.eiki.globeswap.data.FeedbackCategory, String>? = null
+        compose.setContent {
+            GlobeSwapTheme {
+                Surface {
+                    Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                        tech.eiki.globeswap.ui.feedback.FeedbackForm(sending = false, onSend = { c, t -> sent = c to t })
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("Send").assertIsNotEnabled()
+        compose.onNodeWithText("Child safety").performClick()
+        compose.onNodeWithText("If a child is in immediate danger, call the police first. We review child safety reports first.").assertExists()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Someone asked a child for photos")
+        captureScreenRoboImage("build/outputs/roborazzi/feedback.png")
+        compose.onNodeWithText("Send").performScrollTo().assertIsEnabled().performClick()
+        assertEquals(tech.eiki.globeswap.data.FeedbackCategory.CHILD_SAFETY to "Someone asked a child for photos", sent)
     }
 
     @OptIn(ExperimentalRoborazziApi::class)

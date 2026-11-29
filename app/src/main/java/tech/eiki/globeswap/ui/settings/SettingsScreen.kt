@@ -14,6 +14,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -117,7 +118,7 @@ class SettingsViewModel : ViewModel() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onOpenWorld: () -> Unit, vm: SettingsViewModel = viewModel()) {
+fun SettingsScreen(onBack: () -> Unit, onOpenWorld: () -> Unit, onOpenFeedback: () -> Unit = {}, vm: SettingsViewModel = viewModel()) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
     val backupCode by vm.backupCode.collectAsStateWithLifecycle()
@@ -151,6 +152,9 @@ fun SettingsScreen(onBack: () -> Unit, onOpenWorld: () -> Unit, vm: SettingsView
                 }
                 else -> Row(Modifier.fillMaxWidth().padding(48.dp)) { CircularProgressIndicator() }
             }
+            // Immer sichtbar, auch wenn die Einstellungen nicht geladen werden konnten (Google Play: Feedback in der App).
+            HorizontalDivider()
+            FeedbackEntry(onOpenFeedback)
         }
     }
 }
@@ -309,6 +313,25 @@ internal fun SettingsContent(
     ) { Text(if (settings.hasRecoveryCode) stringResource(R.string.backup_create_new) else stringResource(R.string.backup_create)) }
     HorizontalDivider(Modifier.padding(top = 4.dp))
     TextButton(onClick = onOpenWorld, modifier = Modifier.padding(8.dp)) { Text(stringResource(R.string.open_world_map)) }
+}
+
+/** Eintrag „Feedback & Problem melden“ am Ende der Einstellungen. */
+@Composable
+internal fun FeedbackEntry(onOpenFeedback: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onOpenFeedback).padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.Feedback, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Column(Modifier.padding(start = 16.dp)) {
+            Text(stringResource(R.string.feedback), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                stringResource(R.string.feedback_entry_text),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
 }
 
 @Composable

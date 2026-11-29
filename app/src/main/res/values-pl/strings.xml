@@ -377,4 +377,22 @@
         <item quantity="many">Masz już %1$d zdjęć czekających na wymianę – to maksimum. Gdy tylko jedno zostanie wymienione, możesz zrobić nowe.</item>
         <item quantity="other">Masz już %1$d zdjęcia czekającego na wymianę – to maksimum. Gdy tylko jedno zostanie wymienione, możesz zrobić nowe.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Ochrona dzieci (zagrożona osoba niepełnoletnia)</string>
+    <string name="child_safety">Ochrona dzieci</string>
+    <string name="child_safety_standards">Standardy ochrony dzieci</string>
+    <string name="feedback">Opinia i zgłoś problem</string>
+    <string name="feedback_entry_text">Opowiedz nam o problemach, pomysłach lub obawach o bezpieczeństwo</string>
+    <string name="feedback_text">Napisz do zespołu GlobeSwap bez wychodzenia z aplikacji. Aby zgłosić jedno zdjęcie lub czat, otwórz je i dotknij Zgłoś.</string>
+    <string name="feedback_topic">Temat</string>
+    <string name="feedback_cat_problem">Problem lub błąd</string>
+    <string name="feedback_cat_idea">Pomysł lub życzenie</string>
+    <string name="feedback_cat_other">Coś innego</string>
+    <string name="feedback_message">Twoja wiadomość</string>
+    <string name="feedback_child_safety_hint">Jeśli dziecko jest w bezpośrednim niebezpieczeństwie, najpierw zadzwoń na policję. Zgłoszenia dotyczące ochrony dzieci sprawdzamy w pierwszej kolejności.</string>
+    <string name="feedback_privacy">Twoja wiadomość jest wysyłana z twoim anonimowym kontem, abyśmy mogli się nią zająć. Nie podawaj danych osobowych.</string>
+    <string name="feedback_send">Wyślij</string>
+    <string name="feedback_sent">Dzięki! Twoja opinia została wysłana.</string>
+    <string name="could_not_send_feedback">Nie udało się wysłać opinii</string>
+    <string name="err_invalid_message">Napisz wiadomość.</string>
 </resources>

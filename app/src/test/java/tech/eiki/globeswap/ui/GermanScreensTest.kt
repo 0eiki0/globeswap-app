@@ -88,6 +88,23 @@ class GermanScreensTest {
     }
 
     @Test
+    fun feedback() {
+        compose.setContent {
+            GlobeSwapTheme {
+                Surface {
+                    tech.eiki.globeswap.ui.feedback.FeedbackForm(
+                        sending = false,
+                        onSend = { _, _ -> },
+                        initialCategory = tech.eiki.globeswap.data.FeedbackCategory.CHILD_SAFETY,
+                    )
+                }
+            }
+        }
+        compose.onNodeWithText("Ist ein Kind in akuter Gefahr, ruf zuerst die Polizei. Meldungen zum Kinderschutz prüfen wir zuerst.").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/de-feedback.png")
+    }
+
+    @Test
     fun world() {
         val world = World(
             listOf(WorldCountry("JP", "AS", 12), WorldCountry("BR", "SA", 5), WorldCountry("DE", "EU", 1)),

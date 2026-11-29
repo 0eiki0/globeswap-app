@@ -362,4 +362,22 @@
     <plurals name="swap_limit_text">
         <item quantity="other">Kamu sudah punya %1$d foto yang menunggu ditukar – itu batas maksimal. Begitu salah satunya ditukar, kamu bisa mengambil foto baru.</item>
     </plurals>
+    <!-- Feedback und Kinderschutz -->
+    <string name="reason_child_safety">Keselamatan anak (anak di bawah umur dalam bahaya)</string>
+    <string name="child_safety">Keselamatan anak</string>
+    <string name="child_safety_standards">Standar keselamatan anak</string>
+    <string name="feedback">Masukan &amp; laporkan masalah</string>
+    <string name="feedback_entry_text">Ceritakan masalah, ide, atau kekhawatiran keamanan</string>
+    <string name="feedback_text">Tulis ke tim GlobeSwap tanpa keluar dari aplikasi. Untuk melaporkan satu foto atau chat, buka lalu ketuk Laporkan.</string>
+    <string name="feedback_topic">Topik</string>
+    <string name="feedback_cat_problem">Masalah atau bug</string>
+    <string name="feedback_cat_idea">Ide atau keinginan</string>
+    <string name="feedback_cat_other">Hal lain</string>
+    <string name="feedback_message">Pesanmu</string>
+    <string name="feedback_child_safety_hint">Jika ada anak dalam bahaya langsung, hubungi polisi terlebih dahulu. Laporan keselamatan anak kami periksa lebih dulu.</string>
+    <string name="feedback_privacy">Pesanmu dikirim dengan akun anonimmu agar kami bisa menindaklanjutinya. Jangan sertakan data pribadi.</string>
+    <string name="feedback_send">Kirim</string>
+    <string name="feedback_sent">Terima kasih! Masukanmu sudah terkirim.</string>
+    <string name="could_not_send_feedback">Tidak dapat mengirim masukan</string>
+    <string name="err_invalid_message">Tulis pesan dulu.</string>
 </resources>

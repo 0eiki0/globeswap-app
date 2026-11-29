@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MoreVert
@@ -72,6 +73,7 @@ fun ConversationsScreen(
     onAboutOpened: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     onOpenChangelog: () -> Unit = {},
+    onOpenFeedback: () -> Unit = {},
 ) {
     var showAbout by remember { mutableStateOf(false) }
     if (showAbout) AboutDialog(publicId, onDismiss = { showAbout = false })
@@ -113,6 +115,11 @@ fun ConversationsScreen(
                         text = { Text(stringResource(R.string.whats_new)) },
                         leadingIcon = { Icon(Icons.Default.NewReleases, contentDescription = null) },
                         onClick = { menuOpen = false; onOpenChangelog() },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.feedback)) },
+                        leadingIcon = { Icon(Icons.Default.Feedback, contentDescription = null) },
+                        onClick = { menuOpen = false; onOpenFeedback() },
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.about_privacy)) },

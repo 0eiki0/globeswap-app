@@ -130,8 +130,17 @@ internal data class MeResponse(val publicId: String)
 @Serializable
 internal data class ServerEvent(val type: String, val conversationId: String? = null, val photoId: String? = null)
 
+/** Thema einer Rückmeldung aus den Einstellungen – dieselben Codes wie im Server. */
+enum class FeedbackCategory(@StringRes val label: Int) {
+    PROBLEM(R.string.feedback_cat_problem),
+    IDEA(R.string.feedback_cat_idea),
+    CHILD_SAFETY(R.string.child_safety),
+    OTHER(R.string.feedback_cat_other),
+}
+
 enum class ReportReason(@StringRes val label: Int) {
     NUDITY(R.string.reason_nudity),
+    CHILD_SAFETY(R.string.reason_child_safety),
     VIOLENCE(R.string.reason_violence),
     HARASSMENT(R.string.reason_harassment),
     SPAM(R.string.reason_spam),
