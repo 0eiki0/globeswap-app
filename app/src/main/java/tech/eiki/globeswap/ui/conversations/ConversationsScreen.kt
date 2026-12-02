@@ -57,6 +57,8 @@ import tech.eiki.globeswap.data.Conversation
 import tech.eiki.globeswap.data.Countries
 import tech.eiki.globeswap.data.displayName
 import tech.eiki.globeswap.ui.AppCard
+import tech.eiki.globeswap.ui.SensitiveCover
+import tech.eiki.globeswap.ui.sensitiveBlur
 import tech.eiki.globeswap.ui.LocalBottomBarSpace
 import tech.eiki.globeswap.ui.ScreenTitle
 import tech.eiki.globeswap.ui.StrangerId
@@ -200,12 +202,18 @@ private fun ChatCard(conversation: Conversation, photoUrl: (String) -> String, n
     val unread = conversation.unread
     AppCard(onClick = onClick) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            AsyncImage(
-                model = photoUrl(conversation.lastPhotoId),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
-            )
+            // Auffälliges Foto des Gegenübers: Vorschau verdeckt (aufgedeckt wird im Chat)
+            val covered = conversation.lastPhotoSensitive && !conversation.lastFromMe
+            val shape = RoundedCornerShape(18.dp)
+            Box(Modifier.size(64.dp)) {
+                AsyncImage(
+                    model = photoUrl(conversation.lastPhotoId),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(64.dp).clip(shape).background(MaterialTheme.colorScheme.surfaceVariant).sensitiveBlur(covered, shape),
+                )
+                if (covered) SensitiveCover(shape, compact = true)
+            }
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
                 StrangerId(conversation.label, maxLines = 1)
                 Text(

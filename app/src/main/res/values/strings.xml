@@ -68,6 +68,8 @@
     <string name="you">You</string>
     <string name="delete_photo">Delete photo</string>
     <string name="report_photo">Report photo</string>
+    <string name="sensitive_photo">May contain sensitive content</string>
+    <string name="tap_to_show_photo">Tap to show</string>
     <string name="also_block">Also block this person</string>
     <string name="reason_nudity">Nudity / sexual content</string>
     <string name="reason_violence">Violence / disturbing content</string>

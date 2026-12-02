@@ -9,7 +9,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
@@ -123,6 +125,31 @@ class NewFeaturesTest {
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/chat-reply-failed.png")
         compose.onNodeWithText("Try again").performClick()
         assertTrue(retried)
+    }
+
+    /** Auffällige Fotos des Gegenübers sind erst verdeckt; Antippen deckt sie auf, statt sie zu öffnen. Eigene nie. */
+    @Test
+    fun sensitivePhotoIsCoveredUntilTapped() {
+        val list = listOf(
+            Message("a", mine = true, photoId = "p1", createdAt = 1_700_000_000_000, sensitive = true),
+            Message("b", mine = false, photoId = "p2", createdAt = 1_700_000_060_000, sensitive = true),
+        )
+        var opened: Message? = null
+        compose.setContent {
+            GlobeSwapTheme {
+                Surface {
+                    MessageList(list, maxPhotos = 0, photoUrl = { "" }, listState = rememberLazyListState(),
+                        modifier = Modifier.height(760.dp), onOpen = { opened = it })
+                }
+            }
+        }
+        // nur ein Hinweis: das eigene Foto ist nicht verdeckt
+        compose.onAllNodesWithText("May contain sensitive content").assertCountEquals(1)
+        compose.onNodeWithText("Tap to show").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/chat-sensitive.png")
+        compose.onNodeWithText("May contain sensitive content").performClick()
+        compose.onNodeWithText("May contain sensitive content").assertDoesNotExist()
+        assertEquals("erstes Antippen öffnet das Foto nicht", null, opened)
     }
 
     @Test

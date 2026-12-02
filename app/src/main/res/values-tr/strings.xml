@@ -67,6 +67,8 @@
     <string name="you">Sen</string>
     <string name="delete_photo">Fotoğrafı sil</string>
     <string name="report_photo">Fotoğrafı şikâyet et</string>
+    <string name="sensitive_photo">Hassas içerik barındırabilir</string>
+    <string name="tap_to_show_photo">Görmek için dokun</string>
     <string name="also_block">Bu kişiyi de engelle</string>
     <string name="reason_nudity">Çıplaklık / cinsel içerik</string>
     <string name="reason_violence">Şiddet / rahatsız edici içerik</string>

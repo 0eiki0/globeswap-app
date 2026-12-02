@@ -67,6 +67,8 @@
     <string name="you">Kamu</string>
     <string name="delete_photo">Hapus foto</string>
     <string name="report_photo">Laporkan foto</string>
+    <string name="sensitive_photo">Mungkin berisi konten sensitif</string>
+    <string name="tap_to_show_photo">Ketuk untuk melihat</string>
     <string name="also_block">Blokir juga orang ini</string>
     <string name="reason_nudity">Ketelanjangan / konten seksual</string>
     <string name="reason_violence">Kekerasan / konten mengganggu</string>

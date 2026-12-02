@@ -67,6 +67,8 @@
     <string name="you">Toi</string>
     <string name="delete_photo">Supprimer la photo</string>
     <string name="report_photo">Signaler la photo</string>
+    <string name="sensitive_photo">Peut contenir du contenu sensible</string>
+    <string name="tap_to_show_photo">Touche pour voir</string>
     <string name="also_block">Bloquer aussi cette personne</string>
     <string name="reason_nudity">Nudité / contenu sexuel</string>
     <string name="reason_violence">Violence / contenu choquant</string>

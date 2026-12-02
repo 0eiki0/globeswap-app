@@ -21,6 +21,8 @@ data class Conversation(
     /** Beendet: keine neuen Fotos mehr. */
     val ended: Boolean = false,
     val endedByMe: Boolean = false,
+    /** Das letzte Foto ist laut Prüfung auf dem Server auffällig – die Vorschau wird verdeckt. */
+    val lastPhotoSensitive: Boolean = false,
 )
 
 /** Name der anderen Person zum Anzeigen: ihr freiwilliger Name oder "Stranger". */
@@ -39,6 +41,8 @@ data class Message(
     val country: String = "",
     /** Emoji-Reaktion des Gegenübers auf dieses Foto. */
     val reaction: String = "",
+    /** Laut Prüfung auf dem Server vielleicht anstößig: beim Empfänger erst verdeckt, Antippen deckt es auf. */
+    val sensitive: Boolean = false,
 )
 
 /** Einstellungen der Person auf dem Server. */

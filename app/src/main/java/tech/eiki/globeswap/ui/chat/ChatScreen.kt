@@ -60,6 +60,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,7 +87,9 @@ import tech.eiki.globeswap.data.Message
 import tech.eiki.globeswap.data.ReplyOutbox
 import tech.eiki.globeswap.data.ReportReason
 import tech.eiki.globeswap.data.displayName
+import tech.eiki.globeswap.ui.SensitiveCover
 import tech.eiki.globeswap.ui.StrangerId
+import tech.eiki.globeswap.ui.sensitiveBlur
 import tech.eiki.globeswap.ui.camera.PhotoCapture
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -307,6 +310,8 @@ internal fun MessageList(
     onLongPress: (Message) -> Unit = {},
     onDoubleTap: (Message) -> Unit = {},
 ) {
+    // Aufgedeckte Fotos (IDs) – nur solange der Chat offen ist; beim nächsten Öffnen sind sie wieder verdeckt.
+    var revealed by rememberSaveable { mutableStateOf(listOf<String>()) }
     LazyColumn(
         state = listState,
         modifier = modifier,
@@ -322,13 +327,16 @@ internal fun MessageList(
             if (message.deleted) {
                 DeletedPhoto(message)
             } else {
+                // Auffällige Fotos des Gegenübers sind erst verdeckt; das erste Antippen deckt sie auf.
+                val covered = message.sensitive && !message.mine && message.id !in revealed
                 PhotoBubble(
                     message = message,
                     otherName = otherName,
                     url = photoUrl(message.photoId),
-                    onClick = { onOpen(message) },
+                    covered = covered,
+                    onClick = { if (covered) revealed = revealed + message.id else onOpen(message) },
                     onLongClick = { onLongPress(message) },
-                    onDoubleClick = if (message.mine) null else ({ onDoubleTap(message) }),
+                    onDoubleClick = if (message.mine || covered) null else ({ onDoubleTap(message) }),
                 )
             }
         }
@@ -522,8 +530,10 @@ internal fun PhotoBubble(
     otherName: String = "",
     onLongClick: () -> Unit,
     onDoubleClick: (() -> Unit)? = null,
+    covered: Boolean = false,
 ) {
     val mine = message.mine
+    val shape = RoundedCornerShape(16.dp)
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
@@ -536,8 +546,16 @@ internal fun PhotoBubble(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(3f / 4f)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(shape)
                     .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .sensitiveBlur(covered, shape),
+            )
+            if (covered) SensitiveCover(shape)
+            // Klickfläche über Bild und Hinweis
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .clip(shape)
                     .combinedClickable(onClick = onClick, onLongClick = onLongClick, onDoubleClick = onDoubleClick),
             )
             if (message.reaction.isNotEmpty()) {
