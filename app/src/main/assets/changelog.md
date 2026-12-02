@@ -5,6 +5,8 @@
 # Format: "## Version (JJJJ-MM-TT)", darunter Punkte mit "- ". Zeilen mit "#" am Anfang sind Kommentare.
 
 ## Next
+
+## 4.0.5 (2026-12-02)
 - Photos that may contain sensitive content are now covered in the chat at first – tap to show them
 
 ## 4.0.4 (2026-11-29)
